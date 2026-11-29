@@ -126,7 +126,7 @@ body.homes .progress i{position:absolute;left:-3px;top:calc(var(--p,0) * 100%);m
 @media (min-width:1200px) and (max-width:1599px){
   body.homes .facts{gap:20px}
   body.homes .facts div{padding-left:10px}
-  body.homes .facts span{max-width:11ch;font-size:13px}
+  body.homes .facts span{max-width:11ch;font-size:14px}
   body.homes .wordmark{font-size:clamp(34px,4.6vw,120px)}
 }
 @media (max-width:820px){
