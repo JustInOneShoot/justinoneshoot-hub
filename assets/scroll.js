@@ -91,6 +91,9 @@
     // screen (no reliance on transitions or animation events, which throttled
     // or background browsers can freeze). The rotating word is left alone.
     setTimeout(function () {
+      // Also a class, so motion.css can force the final look with !important
+      // (a running transition or animation cannot override that).
+      document.documentElement.classList.add("settled");
       document.querySelectorAll(".film .w:not(.rot)>span, .wordmark .w>span").forEach(function (s) {
         s.style.transition = "none"; s.style.opacity = "1"; s.style.filter = "none"; s.style.color = "inherit";
         if (!s.closest(".wordmark")) s.style.transform = "none";

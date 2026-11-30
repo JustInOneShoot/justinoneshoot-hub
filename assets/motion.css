@@ -12,6 +12,12 @@
    the first-screen headline and wordmark settle to full clarity anyway */
 .rv .film [data-split]:not(.in) .w:not(.rot)>span{animation:mo-settle .01s linear 1.8s forwards}
 @keyframes mo-settle{to{opacity:1;filter:none;transform:none;color:inherit}}
+/* scroll.js adds .settled at 2.2s: the first screen's final look, whatever a
+   transition or the reveal observer did (the rotating word and the wordmark's
+   ripple keep their own movement) */
+.settled .film .w:not(.rot)>span,.settled .wordmark .w>span{opacity:1!important;filter:none!important;color:inherit!important;transition:none!important}
+.settled .film .w:not(.rot)>span{transform:none!important}
+.settled .film [data-r]{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
 /* One word in the opening line keeps changing */
 .w.rot{position:relative}
 .w.rot>span{display:inline-block;transition:transform .38s cubic-bezier(.6,0,.4,1),opacity .3s,color .4s}
