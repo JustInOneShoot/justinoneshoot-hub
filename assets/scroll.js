@@ -56,7 +56,11 @@
       if (/^\s+$/.test(w)) { host.appendChild(document.createTextNode(w)); return; }
       var outer = document.createElement("span"); outer.className = "w"; outer.setAttribute("aria-hidden", "true");
       var inner = document.createElement("span"); inner.textContent = w;
-      inner.style.transitionDelay = (i * (unit === "letter" ? 0.045 : 0.06)).toFixed(3) + "s";
+      // First-screen text uses shorter steps, so even a slow or throttled
+      // browser finishes it quickly.
+      var step = unit === "letter" ? 0.045 : 0.06;
+      if (el.closest && el.closest(".film")) step = unit === "letter" ? 0.025 : 0.035;
+      inner.style.transitionDelay = (i * step).toFixed(3) + "s";
       outer.style.setProperty("--i", i);
       outer.appendChild(inner); host.appendChild(outer); i++;
     });
