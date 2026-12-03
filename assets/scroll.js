@@ -87,11 +87,11 @@
     document.querySelectorAll("main h2, .film h1, .item h3, .steps h3, main .lead, .sub, .honest p, summary, .wordmark").forEach(watch);
     rotator();
     // First screen must never wait on the observer (slow or throttled browsers):
-    // after 1.2s everything in it is switched on, whatever the observer did.
+    // after 0.8s everything in it is switched on, whatever the observer did.
     setTimeout(function () {
       document.querySelectorAll(".film [data-split], .film [data-r], .wordmark").forEach(function (el) { el.classList.add("in"); });
-    }, 1200);
-    // Last resort: at 2.2s the timer itself writes the final look onto the first
+    }, 800);
+    // Last resort: at 1.6s the timer itself writes the final look onto the first
     // screen (no reliance on transitions or animation events, which throttled
     // or background browsers can freeze). The rotating word is left alone.
     setTimeout(function () {
@@ -105,7 +105,7 @@
       document.querySelectorAll(".film [data-r]").forEach(function (el) {
         el.style.transition = "none"; el.style.opacity = "1"; el.style.filter = "none"; el.style.transform = "none";
       });
-    }, 2200);
+    }, 1600);
   }
 
   /* One word in the opening line keeps changing: <h1 data-rotate="hole|green|fairway"> */
