@@ -113,6 +113,12 @@ body.homes .progress i{position:absolute;left:-3px;top:calc(var(--p,0) * 100%);m
   transition:opacity .6s ease,filter .6s ease,color .8s ease;
   transition-delay:min(calc(var(--i,0) * .04s),.4s) !important}
 .rv body.homes [data-split].in .w>span{opacity:1;filter:none;color:inherit}
+/* First screen: a gentler start (never fully blurred or dim), so even a frozen or
+   slow capture shows readable words; the final look is still forced by .settled. */
+.rv body.homes .film [data-split] .w>span,.rv body.homes .wordmark .w>span{opacity:.55;filter:blur(1.5px)}
+.rv body.homes .film [data-r]{filter:blur(1.5px);opacity:.55}
+.rv body.homes .film [data-split].in .w>span,.rv body.homes .wordmark.in .w>span{opacity:1;filter:none}
+.rv body.homes .film [data-r].in{filter:none;opacity:1}
 /* Syne is much wider than the base wordmark font: keep it smaller on desktop so it
    never runs over the three facts, and stack the facts under it on mid-size screens */
 @media (min-width:821px){
