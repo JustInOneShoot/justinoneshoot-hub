@@ -135,6 +135,13 @@ body.homes .progress i{position:absolute;left:-3px;top:calc(var(--p,0) * 100%);m
   body.homes .facts span{max-width:11ch;font-size:14px}
   body.homes .wordmark{font-size:clamp(34px,4.6vw,120px)}
 }
+/* Facts figures never wrap ("24 hours" stays on one line) */
+body.homes .facts strong{white-space:nowrap}
+@media (max-width:480px){
+  body.homes .facts{gap:12px}
+  body.homes .facts div{padding-left:8px}
+  body.homes .facts strong{font-size:clamp(18px,5.4vw,22px)}
+}
 @media (max-width:820px){
   body.cine.homes::after{inset:8px}
   body.cine.homes header.top{top:8px;left:8px;right:8px}
