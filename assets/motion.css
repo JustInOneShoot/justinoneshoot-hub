@@ -10,7 +10,7 @@
 @keyframes mo-ripple{0%,100%{transform:translateY(0)}50%{transform:translateY(-.07em)}}
 /* Safety net: if the reveal has not fired after 1.4s (slow or throttled browser),
    the first-screen headline and wordmark settle to full clarity anyway */
-.rv .film [data-split]:not(.in) .w:not(.rot)>span{animation:mo-settle .01s linear 1.4s forwards}
+.rv .film [data-split]:not(.in) .w:not(.rot)>span,.rv .film h1 .w:not(.rot)>span,.rv .film [data-r]{animation:mo-settle .01s linear 1.4s forwards}
 @keyframes mo-settle{to{opacity:1;filter:none;transform:none;color:inherit}}
 /* scroll.js adds .settled at 1.6s: the first screen's final look, whatever a
    transition or the reveal observer did (the rotating word and the wordmark's
