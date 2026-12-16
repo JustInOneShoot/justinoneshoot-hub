@@ -18,6 +18,12 @@
 .settled .film .w:not(.rot)>span,.settled .wordmark .w>span{opacity:1!important;filter:none!important;color:inherit!important;transition:none!important}
 .settled .film .w:not(.rot)>span{transform:none!important}
 .settled .film [data-r]{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
+/* First screen: the words start only a little low and a little dim, and are
+   never clipped, so a frozen or slow capture still shows every word whole.
+   The reveal then slides them up to the final look. */
+.rv .film .w:not(.rot),.rv .wordmark .w{overflow:visible}
+.rv .film [data-split] .w:not(.rot)>span,.rv .wordmark .w>span{transform:translateY(.3em);opacity:.6;transition:transform .9s cubic-bezier(.2,.75,.15,1),opacity .6s ease}
+.rv .film [data-split].in .w:not(.rot)>span,.rv .wordmark.in .w>span{transform:none;opacity:1}
 /* One word in the opening line keeps changing */
 .w.rot{position:relative}
 .w.rot>span{display:inline-block;transition:transform .38s cubic-bezier(.6,0,.4,1),opacity .3s,color .4s}
