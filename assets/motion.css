@@ -22,7 +22,7 @@
    never clipped, so a frozen or slow capture still shows every word whole.
    The reveal then slides them up to the final look. */
 .rv .film .w:not(.rot),.rv .wordmark .w{overflow:visible}
-.rv .film [data-split] .w:not(.rot)>span,.rv .wordmark .w>span{transform:translateY(.3em);opacity:.6;transition:transform .9s cubic-bezier(.2,.75,.15,1),opacity .6s ease}
+.rv .film [data-split] .w:not(.rot)>span,.rv .wordmark .w>span{transform:translateY(.3em);opacity:1;transition:transform .9s cubic-bezier(.2,.75,.15,1),opacity .6s ease}
 .rv .film [data-split].in .w:not(.rot)>span,.rv .wordmark.in .w>span{transform:none;opacity:1}
 /* One word in the opening line keeps changing */
 .w.rot{position:relative}
